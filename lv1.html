@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>方法一：回调函数</title>
+</head>
+<style>
+    body{
+        margin:40px auto;
+        max-width: 800px;
+        padding: 20px;
+        font-family: Arial;
+    }
+    #display{
+        font-size: 18px;
+        min-height: 150px;
+        padding: 20px;
+        border: 1px solid #ccc;
+        margin: 20px 0;
+    }
+    .cursor{
+        display: inline-block;
+        width: 2px;
+        height: 18px;
+        background: black;
+        animation: blink 1s linear 0s infinite normal;
+    }
+    @keyframes blink{
+        0%,100%{ opacity: 1;}
+        50%{opacity: 0;}
+    }
+    button{
+        padding: 8px 15px;
+        margin-right: 10px;
+        border: 1px solid #ccc;
+        background: white;
+        cursor: pointer;
+    }
+    .gradient-text{
+        background: linear-gradient(135deg,#14ffe9,#ffeb3b,#ff00e0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+</style>
+<body>
+    <div id="display"></div>
+    <div>
+        <button onclick="start()">开始</button>
+        <button onclick="reset()">重置</button>
+    </div> 
+    <script>
+        const text="学姐，分享一句好符合我现在状况的话：青春被一层透明的薄膜裹着，内里尚是混沌的，外头却已逼着要显出棱角来。究竟是何形状，自己也说不清，单觉得那灵魂像一块软塌塌的面团，任人搓圆捏扁，又或者干脆是水，倾在什么容器里便成了什么样子，横竖由不得自己。好扎心！！！！！";
+        let index=0;
+        let timer=null;
+        const display=document.getElementById('display');
+        function typeChar(){
+            if (index<text.length){
+                display.innerHTML='<span class="gradient-text">'+text.substring(0,index+1)+'</span>'+'<span class="cursor"></span>';
+                index++;
+                timer=setTimeout(typeChar,100);
+            }
+        }
+        function start(){
+            if(timer)clearTimeout(timer);
+            if(index>=text.length)index=0;
+            typeChar();
+        }
+        function reset(){
+            if(timer){
+                clearTimeout(timer);
+                timer =null;
+            }
+            index=0;
+            display.innerHTML='<span class="cursor"></span>';
+        }
+        reset();
+    </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>async</title>
+</head>
+<style>
+    body{
+        margin:40px auto;
+        max-width: 800px;
+        padding: 20px;
+        font-family: Arial;
+    }
+    #display{
+        font-size: 18px;
+        min-height: 150px;
+        padding: 20px;
+        border: 1px solid #ccc;
+        margin: 20px 0;
+    }
+    .cursor{
+        display: inline-block;
+        width: 2px;
+        height: 18px;
+        background: black;
+        animation: blink 1s linear 0s infinite normal;
+    }
+    @keyframes blink{
+        0%,100%{ opacity: 1;}
+        50%{opacity: 0;}
+    }
+    button{
+        padding: 8px 15px;
+        margin-right: 10px;
+        border: 1px solid #ccc;
+        background: white;
+        cursor: pointer;
+    }
+    .gradient-text{
+        background: linear-gradient(135deg,#14ffe9,#ffeb3b,#ff00e0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+</style>
+<body>
+    <div id="display"></div>
+    <div>
+        <button onclick="start()">开始</button>
+        <button onclick="reset()">重置</button>
+    </div> 
+    <script>
+        const text="最后我想说：灵魂的成型，原就不是一蹴而就的事情，我日复一日地才成为了此刻的我！！！！！";
+        let index=0;
+        let typing=false;
+        const display=document.getElementById('display');
+        function delay(ms){
+            return new Promise(resolve=>setTimeout(resolve,ms));
+        }
+        async function typeText() {
+            typing=true;
+            for(let i=index;i<text.length;i++){
+                if(!typing)break;
+                display.innerHTML='<span class="gradient-text">'+text.substring(0,i+1)+'</span>'+'<span class="cursor"></span>';
+                index=i+1;
+                await delay(100);
+            }
+            typing=false;
+        }
+        function start(){
+            if(!typing){
+                if(index>=text.length)index=0;
+                typing=true;
+                typeText();
+            }
+        }
+        function reset(){
+            typing=false;
+            index=0;
+            display.innerHTML='<span class="cursor"></span>';
+        }
+        reset();    
+    </script>
+</body>
+</html>

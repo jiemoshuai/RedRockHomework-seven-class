@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>promise方法</title>
+</head>
+<style>
+    body{
+        margin:40px auto;
+        max-width: 800px;
+        padding: 20px;
+        font-family: Arial;
+    }
+    #display{
+        font-size: 18px;
+        min-height: 150px;
+        padding: 20px;
+        border: 1px solid #ccc;
+        margin: 20px 0;
+    }
+    .cursor{
+        display: inline-block;
+        width: 2px;
+        height: 18px;
+        background: black;
+        animation: blink 1s linear 0s infinite normal;
+    }
+    @keyframes blink{
+        0%,100%{ opacity: 1;}
+        50%{opacity: 0;}
+    }
+    button{
+        padding: 8px 15px;
+        margin-right: 10px;
+        border: 1px solid #ccc;
+        background: white;
+        cursor: pointer;
+    }
+    .gradient-text{
+        background: linear-gradient(135deg,#14ffe9,#ffeb3b,#ff00e0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+</style>
+<body>
+    <div id="display"></div>
+    <div>
+        <button onclick="start()">开始</button>
+        <button onclick="reset()">重置</button>
+    </div> 
+    <script>
+        const text="但是！学姐，还有一句话说的也很好：灵魂的形状不是天生就有，亦非一朝一夕可成，是要在岁月里慢慢打磨，如同河床中的卵石，被水流经年累月地冲刷，才变得圆润光滑。现下粗糙些、不成形些，原也是应当的。";
+        let index=0;
+        let typing=false;
+        const display=document.getElementById('display');
+        function delay(ms){
+            return new Promise(resolve=>setTimeout(resolve,ms));
+        }
+        function typeChar(){
+            return new Promise(resolve=> {
+                display.innerHTML='<span class="gradient-text">'+text.substring(0,index+1)+'</span>'+'<span class="cursor"></span>';
+                index++;
+                setTimeout(()=>{
+                    resolve();
+                },100);
+            });
+        }
+        function nextCharPromise(){
+            if(index>=text.length||!typing){
+                typing=false;
+                return Promise.resolve();
+            }
+            return typeChar()
+                .then(()=>{
+                    return nextCharPromise();
+                });
+        }
+        function start(){
+            if(!typing){
+                if(index>=text.length)index=0;
+                typing=true;
+                nextCharPromise();
+            }
+        }
+        function reset(){
+            typing=false;
+            index=0;
+            display.innerHTML='<span class="cursor"></span>';
+        }
+        reset();
+    </script>
+</body>
+</html>
